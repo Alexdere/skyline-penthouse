@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Skyline Penthouse — Interactive 3D Walkthrough</title>
+    <meta
+      name="description"
+      content="Walk through a photorealistic two-story rainy-night penthouse and private Floor B1 Agent Ops level with real 3D depth parallax, live world broadcast, and companion chat."
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/vendor/three/build/three.module.js",
+          "three/addons/": "/vendor/three/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="app-shell">
+      <main id="viewport" aria-label="Interactive 3D Penthouse Sanctuary">
+        <canvas id="penthouse-canvas"></canvas>
+        <div id="mood-veil" class="mood-veil" aria-hidden="true"></div>
+        <canvas id="rain-canvas" class="rain-canvas" aria-hidden="true"></canvas>
+        <!-- Projected 3D depth-anchored portal rings, resident pins & dollhouse beacons -->
+        <div id="spatial-overlay" class="spatial-overlay" aria-live="polite"></div>
+      </main>
+
+      <!-- Subtle loading veil -->
+      <div id="loading-overlay" role="status" aria-live="polite">
+        <div class="loading-inner">
+          <div class="loading-line"></div>
+          <p class="loading-title">Skyline Penthouse</p>
+          <p class="loading-sub" id="loading-status">Entering the Rain Lounge…</p>
+        </div>
+      </div>
+
+      <!-- Minimal floating top header -->
+      <header class="hud-top">
+        <div class="brand-cluster">
+          <h1 class="brand-title">Skyline Penthouse</h1>
+          <span class="zone-divider" aria-hidden="true"></span>
+          <span id="current-floor-badge" class="floor-badge">P1 · Main</span>
+          <span id="current-zone-label" class="current-zone-label">Rain Lounge</span>
+        </div>
+
+        <nav class="mode-switch" aria-label="View mode">
+          <button type="button" id="mode-walk-btn" class="mode-btn is-active" aria-pressed="true">
+            Walk
+          </button>
+          <button type="button" id="mode-tour-btn" class="mode-btn" aria-pressed="false">
+            Auto-Tour
+          </button>
+          <button type="button" id="mode-dollhouse-btn" class="mode-btn" aria-pressed="false">
+            Dollhouse
+          </button>
+        </nav>
+
+        <div class="top-actions">
+          <button
+            type="button"
+            id="tv-toggle-btn"
+            class="icon-pill-btn"
+            aria-pressed="true"
+            title="Toggle World Broadcast News Feed"
+          >
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>Live Feed</span>
+          </button>
+
+          <button
+            type="button"
+            id="audio-toggle-btn"
+            class="icon-pill-btn"
+            aria-pressed="false"
+            title="Toggle rain &amp; lounge ambience"
+          >
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 5L6 9H2v6h4l5 4V5z" />
+              <path class="wave-icon" d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+            <span id="audio-label">Sound Off</span>
+          </button>
+
+          <button
+            type="button"
+            id="director-toggle-btn"
+            class="icon-pill-btn"
+            aria-expanded="false"
+            aria-controls="director-panel"
+          >
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="17" x2="20" y2="17" />
+              <circle cx="9" cy="7" r="2" fill="currentColor" />
+              <circle cx="15" cy="12" r="2" fill="currentColor" />
+              <circle cx="11" cy="17" r="2" fill="currentColor" />
+            </svg>
+            <span>Director</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Live World Broadcast News OLED Pill -->
+      <aside id="broadcast-pill" class="broadcast-pill" aria-label="Live World Broadcast">
+        <div class="broadcast-head">
+          <span id="broadcast-badge" class="broadcast-badge">LIVE · METRO DESK</span>
+          <span id="broadcast-clock" class="broadcast-clock">23:00</span>
+        </div>
+        <div class="broadcast-body">
+          <p id="broadcast-headline" class="broadcast-headline">SECTOR 4 SKYWAY DIVERTED</p>
+          <div class="signal-bars" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+        <div class="broadcast-ticker-wrap">
+          <div id="broadcast-ticker" class="broadcast-ticker">
+            HEAVY RAIN CELL STALLS OVER DOWNTOWN · AUTONOMOUS SPINNER TRAFFIC REROUTED PAST PENTHOUSE RIDGE ·
+          </div>
+        </div>
+      </aside>
+
+      <!-- Collapsible Director Panel -->
+      <aside id="director-panel" class="director-panel" aria-label="Director controls" hidden>
+        <div class="panel-header">
+          <h2>Director Controls</h2>
+          <button type="button" id="director-close-btn" class="panel-close-btn" aria-label="Close Director panel">×</button>
+        </div>
+
+        <section class="panel-section">
+          <h3>Lighting Mood</h3>
+          <div class="mood-grid">
+            <button type="button" id="mood-coral" class="mood-btn is-active" data-mood="coral">
+              <span class="swatch swatch-coral"></span>
+              Coral Rain
+            </button>
+            <button type="button" id="mood-amber" class="mood-btn" data-mood="amber">
+              <span class="swatch swatch-amber"></span>
+              Warm Amber
+            </button>
+            <button type="button" id="mood-midnight" class="mood-btn" data-mood="midnight">
+              <span class="swatch swatch-midnight"></span>
+              Midnight Blue
+            </button>
+            <button type="button" id="mood-dawn" class="mood-btn" data-mood="dawn">
+              <span class="swatch swatch-dawn"></span>
+              Soft Dawn
+            </button>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <h3>Pocket Freedom</h3>
+          <p class="section-hint">Adjust how freely you can lean and step off the path inside each room.</p>
+          <div class="segmented-row" role="group" aria-label="Rail freedom preset" id="pocket-radius-select">
+            <button type="button" class="seg-btn" data-freedom="guided" id="freedom-guided">Guided</button>
+            <button type="button" class="seg-btn is-active" data-freedom="balanced" id="freedom-balanced">Balanced</button>
+            <button type="button" class="seg-btn" data-freedom="wide" id="freedom-wide">Wide</button>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <label for="world-event-select" class="field-label">World Broadcast (Windows Synced)</label>
+          <select id="world-event-select" class="select-control">
+            <option value="rain_divert">Sector 4 Rain Reroute</option>
+            <option value="solar_bloom">Orbital Mirror Dawn Test</option>
+            <option value="compute_surge">Agent Grid Peak Load</option>
+          </select>
+        </section>
+
+        <section class="panel-section">
+          <h3>Companions &amp; B1 Agents</h3>
+          <div class="cast-list">
+            <button type="button" class="cast-btn" data-char="maya" data-room="sofa_pit" id="focus-char-maya">
+              <span class="cast-name">Maya</span>
+              <span class="cast-meta">Companion · Sofa Pit</span>
+            </button>
+            <button type="button" class="cast-btn" data-char="elena" data-room="sofa_pit" id="focus-char-elena">
+              <span class="cast-name">Elena</span>
+              <span class="cast-meta">World Watch · Sofa Pit</span>
+            </button>
+            <button type="button" class="cast-btn" data-char="chloe" data-room="night_studio" id="focus-char-chloe">
+              <span class="cast-name">Chloe</span>
+              <span class="cast-meta">AI Assistant · Studio</span>
+            </button>
+            <button type="button" class="cast-btn" data-char="vesper" data-room="agent_ops" id="focus-char-vesper">
+              <span class="cast-name">Vesper</span>
+              <span class="cast-meta">B1 Ops Lead · Below</span>
+            </button>
+            <button type="button" class="cast-btn" data-char="atlas" data-room="agent_ops" id="focus-char-atlas">
+              <span class="cast-name">Atlas</span>
+              <span class="cast-meta">World Curator · Below</span>
+            </button>
+          </div>
+        </section>
+      </aside>
+
+      <!-- Companion & Agent Presence / Chat Card -->
+      <aside id="character-card" class="character-card" aria-live="polite" hidden>
+        <div class="char-card-top">
+          <div>
+            <h3 id="char-card-name">Maya</h3>
+            <p id="char-card-role" class="char-card-role">Companion · Rain Lounge</p>
+          </div>
+          <button type="button" id="char-card-close" class="panel-close-btn" aria-label="Close conversation">×</button>
+        </div>
+        <p id="char-card-line" class="char-card-line"></p>
+        <div class="char-card-actions">
+          <button type="button" id="char-next-line-btn" class="subtle-action-btn">Another thought</button>
+          <span id="char-card-activity" class="char-activity"></span>
+        </div>
+        <div class="quick-prompts">
+          <button type="button" class="quick-prompt-btn" data-prompt="What's on the news?">What's on the news?</button>
+          <button type="button" class="quick-prompt-btn" data-prompt="How's Floor B1?">How's Floor B1?</button>
+          <button type="button" class="quick-prompt-btn" data-prompt="Where should the pets sleep?">Pets?</button>
+        </div>
+        <form id="char-chat-form" class="char-chat-form">
+          <input
+            type="text"
+            id="char-chat-input"
+            class="char-chat-input"
+            placeholder="Talk to them…"
+            maxlength="280"
+            autocomplete="off"
+          />
+          <button type="submit" id="char-chat-send" class="char-chat-send">Send</button>
+        </form>
+      </aside>
+
+      <!-- Subtle bottom-left hint -->
+      <div id="controls-hint" class="controls-hint">
+        <span>W/S or Scroll to walk</span>
+        <span class="dot">·</span>
+        <span>A/D or Drag to look around</span>
+        <span class="dot">·</span>
+        <span>Click portals &amp; residents</span>
+        <button type="button" id="hint-dismiss-btn" class="hint-close" aria-label="Dismiss hint">×</button>
+      </div>
+
+      <!-- Bottom Grouped Floor & Room Rail Strip -->
+      <nav class="hud-bottom" aria-label="Penthouse floors and room rail">
+        <div id="zone-nav" class="zone-nav">
+          <button type="button" class="zone-pill" data-room="elevator_foyer" id="room-btn-elevator_foyer">Foyer</button>
+          <button type="button" class="zone-pill is-active" data-room="rain_lounge" id="room-btn-rain_lounge">Rain Lounge</button>
+          <button type="button" class="zone-pill" data-room="sofa_pit" id="room-btn-sofa_pit">Sofa Pit</button>
+          <button type="button" class="zone-pill" data-room="reading_alcove" id="room-btn-reading_alcove">Alcove</button>
+          <button type="button" class="zone-pill" data-room="kitchen_bar" id="room-btn-kitchen_bar">Kitchen</button>
+          <span class="nav-sep" aria-hidden="true"></span>
+          <button type="button" class="zone-pill" data-room="mezzanine_balcony" id="room-btn-mezzanine_balcony">Mezzanine</button>
+          <button type="button" class="zone-pill" data-room="night_studio" id="room-btn-night_studio">Studio</button>
+          <button type="button" class="zone-pill" data-room="master_suite" id="room-btn-master_suite">Suite</button>
+          <button type="button" class="zone-pill" data-room="spa_bath" id="room-btn-spa_bath">Spa Bath</button>
+          <span class="nav-sep" aria-hidden="true"></span>
+          <button type="button" class="zone-pill zone-pill-b1" data-room="agent_ops" id="room-btn-agent_ops">B1 Agent Ops</button>
+        </div>
+        <div class="scrubber-wrap">
+          <input
+            type="range"
+            id="rail-progress-slider"
+            min="0"
+            max="9"
+            step="0.01"
+            value="1"
+            aria-label="Walkthrough path progress"
+          />
+        </div>
+      </nav>
+    </div>
+
+    <script type="module" src="/js/main.js"></script>
+  </body>
+</html>
