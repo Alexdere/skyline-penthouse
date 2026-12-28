@@ -1,26 +1,33 @@
-# Skyline Penthouse — 3D Walkable Sanctuary
+# Skyline Penthouse — 3D Walkable Sanctuary (v3)
 
-Interactive photorealistic 3D depth-mesh walkthrough of a cyberpunk penthouse across 3 floors (**P1 Main**, **P2 Suite**, and **B1 Agent Ops**), plus a live **Dollhouse** cutaway view, synced **World Broadcast** rain/skyline feed, lighting mood controls, and companion/agent chat.
+Interactive photorealistic 3D depth-mesh sanctuary spanning **16 interconnected rooms** across three levels (**P1 Main & Sky Terrace**, **P2 Suite & Wardrobe**, and **Floor B1 Agent Ops**), plus an architectural **Dollhouse** cutaway, embodied 3D companions and pets with **"Walk With Me"** follow mode, a live in-world **CH 09 OLED World Broadcast Wall**, and an active **Floor B1 Agent Task Queue**.
 
-## One-Click Local Run
+## One-Button Local Run
 
 - **Windows:** Double-click `run.bat`
 - **macOS:** Double-click `run.command`
 - **Linux / Terminal:** Run `./run.sh`
 
-*(Requires Node.js 20+. Dependencies install automatically on first run.)*
+*(Requires Node.js 20+. Dependencies install automatically on first run and open your browser directly.)*
 
-## Spaces
+## 16 Interconnected Spaces + Dollhouse
 
-- **P1 · Main:** `Elevator Foyer`, `Rain Lounge`, `Window Sofa Pit` (Maya, Chloe & Elena), `Reading Alcove`, `Kitchen & Bar`
-- **P2 · Suite:** `Mezzanine Overlook`, `Night Studio`, `Master Suite`, `Spa Bath`
-- **B1 · Sub-Floor:** `Agent Ops Floor` (Vesper, Atlas & Chloe) accessed via the private bronze lift
-- **Dollhouse:** Full two-story architectural cutaway with jump-in pins
+- **P1 · Main & Terrace (7):** `Elevator Foyer`, `Rain Lounge`, `Window Sofa Pit`, `Sky-Terrace Balcony`, `Cinema & Broadcast Wall` (live 3D CH 09 OLED screen), `Reading Alcove`, `Kitchen & Bar`
+- **P1 → P2 Stairs (1):** `Spiral Walnut Staircase`
+- **P2 · Upper Suite (5):** `Mezzanine Overlook`, `Night Studio`, `Master Suite`, `Wardrobe & Dressing Gallery`, `Spa Bath`
+- **Floor B1 · Sub-Floor (3):** `Agent Ops Consoles`, `B1 World Sim & Holo Room`, `B1 Compute & Briefing Lounge`
+- **Dollhouse:** Isometric three-level architectural cutaway with direct jump-in room pins
+
+## Embodied Cast, B1 Agents & Pets
+
+- **Companions & Executive AI:** **Maya** (`Companion`), **Chloe** (`Executive AI Assistant`), **Elena** (`World Strategist`)
+- **Floor B1 Autonomous Agents:** **Vesper** (`B1 Chief Architect`), **Atlas** (`B1 World Sim Director`)
+- **Penthouse Pets:** **Kuro** (`Russian Blue Cat · Reading Alcove`), **Biscuit** (`Shiba Inu · Sky-Terrace Balcony`)
+- **"Walk With Me" Follow Mode:** Invite a companion and a pet to accompany you from room to room across all floors.
 
 ## Controls
 
-- **`W` / `S` or Scroll:** Glide forward/back along the penthouse path
-- **`A` / `D` or Drag:** Lean and step sideways inside each room's 3D depth pocket
-- **Click portals:** Move through archways, spiral stairs, and the private B1 elevator
-- **Click residents / agents:** Open live chat (**Maya**, **Elena**, **Chloe**, **Vesper**, **Atlas**)
-- **Director panel:** Switch lighting moods (`Coral Rain`, `Warm Amber`, `Midnight Blue`, `Soft Dawn`), pocket freedom, and the synced World Broadcast feed
+- **Click any open floor or `WASD` / Arrows / Scroll:** Walk freely inside each room and transition through thresholds
+- **Drag or `F` (`Free-Look`):** Look freely around the curved peripheral room wrap with zero black borders
+- **`Z` or Right-Click (`Inspect`):** Toggle closer architectural lens zoom
+- **Director Panel:** Switch lighting moods (`Coral Rain`, `Warm Amber`, `Midnight Blue`, `Soft Dawn`), roam freedom, author custom live **CH 09 World Broadcast** events (syncing the Media Wall OLED screen, exterior window rain/sky tint, and resident dialogue), and queue live **Floor B1** agent tasks.

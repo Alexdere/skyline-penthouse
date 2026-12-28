@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Skyline Penthouse — Interactive 3D Walkthrough</title>
+    <title>Skyline Penthouse — Interactive 3D Sanctuary</title>
     <meta
       name="description"
-      content="Walk through a photorealistic two-story rainy-night penthouse and private Floor B1 Agent Ops level with real 3D depth parallax, live world broadcast, and companion chat."
+      content="Explore a sixteen-room two-story rainy-night penthouse and private Floor B1 Agent Ops sanctuary with free-roam depth movement, embodied companions and pets, and live world broadcasts."
     />
     <link rel="stylesheet" href="/styles.css" />
     <script type="importmap">
@@ -44,11 +44,27 @@
           <span class="zone-divider" aria-hidden="true"></span>
           <span id="current-floor-badge" class="floor-badge">P1 · Main</span>
           <span id="current-zone-label" class="current-zone-label">Rain Lounge</span>
+          <button
+            type="button"
+            id="follower-pill"
+            class="follower-pill"
+            hidden
+            title="Companions currently walking with you"
+          ></button>
         </div>
 
         <nav class="mode-switch" aria-label="View mode">
           <button type="button" id="mode-walk-btn" class="mode-btn is-active" aria-pressed="true">
             Walk
+          </button>
+          <button
+            type="button"
+            id="mode-freelook-btn"
+            class="mode-btn"
+            aria-pressed="false"
+            title="Wide Free-Look &amp; Roam (Shortcut: F)"
+          >
+            Free-Look
           </button>
           <button type="button" id="mode-tour-btn" class="mode-btn" aria-pressed="false">
             Auto-Tour
@@ -61,13 +77,23 @@
         <div class="top-actions">
           <button
             type="button"
+            id="zoom-toggle-btn"
+            class="icon-pill-btn"
+            aria-pressed="false"
+            title="Toggle Inspect Lens Zoom (Shortcut: Z)"
+          >
+            <span>Inspect</span>
+          </button>
+
+          <button
+            type="button"
             id="tv-toggle-btn"
             class="icon-pill-btn"
             aria-pressed="true"
-            title="Toggle World Broadcast News Feed"
+            title="Toggle CH 09 World Broadcast Feed"
           >
             <span class="live-dot" aria-hidden="true"></span>
-            <span>Live Feed</span>
+            <span>CH 09</span>
           </button>
 
           <button
@@ -75,7 +101,7 @@
             id="audio-toggle-btn"
             class="icon-pill-btn"
             aria-pressed="false"
-            title="Toggle rain &amp; lounge ambience"
+            title="Toggle spatial rain &amp; room ambience"
           >
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M11 5L6 9H2v6h4l5 4V5z" />
@@ -108,7 +134,17 @@
       <aside id="broadcast-pill" class="broadcast-pill" aria-label="Live World Broadcast">
         <div class="broadcast-head">
           <span id="broadcast-badge" class="broadcast-badge">LIVE · METRO DESK</span>
-          <span id="broadcast-clock" class="broadcast-clock">23:00</span>
+          <div class="broadcast-head-right">
+            <span id="broadcast-clock" class="broadcast-clock">23:00</span>
+            <button
+              type="button"
+              id="broadcast-jump-tv"
+              class="broadcast-tv-link"
+              title="Watch live on the Media Wall OLED screen"
+            >
+              Media Wall ↗
+            </button>
+          </div>
         </div>
         <div class="broadcast-body">
           <p id="broadcast-headline" class="broadcast-headline">SECTOR 4 SKYWAY DIVERTED</p>
@@ -116,6 +152,9 @@
             <span></span><span></span><span></span><span></span><span></span>
           </div>
         </div>
+        <p id="broadcast-summary" class="broadcast-summary">
+          Heavy rain cell stalled over downtown ridge; autonomous spinner traffic rerouted.
+        </p>
         <div class="broadcast-ticker-wrap">
           <div id="broadcast-ticker" class="broadcast-ticker">
             HEAVY RAIN CELL STALLS OVER DOWNTOWN · AUTONOMOUS SPINNER TRAFFIC REROUTED PAST PENTHOUSE RIDGE ·
@@ -123,10 +162,10 @@
         </div>
       </aside>
 
-      <!-- Collapsible Director Panel -->
+      <!-- Collapsible Director, World Sim & B1 Ops Panel -->
       <aside id="director-panel" class="director-panel" aria-label="Director controls" hidden>
         <div class="panel-header">
-          <h2>Director Controls</h2>
+          <h2>Penthouse Director</h2>
           <button type="button" id="director-close-btn" class="panel-close-btn" aria-label="Close Director panel">×</button>
         </div>
 
@@ -153,76 +192,156 @@
         </section>
 
         <section class="panel-section">
-          <h3>Pocket Freedom</h3>
-          <p class="section-hint">Adjust how freely you can lean and step off the path inside each room.</p>
-          <div class="segmented-row" role="group" aria-label="Rail freedom preset" id="pocket-radius-select">
+          <h3>Interior Roam Freedom</h3>
+          <p class="section-hint">Click any open floor to walk there, drag to look around, or press F for Free-Look.</p>
+          <div class="segmented-row" role="group" aria-label="Interior roam freedom preset" id="pocket-radius-select">
             <button type="button" class="seg-btn" data-freedom="guided" id="freedom-guided">Guided</button>
-            <button type="button" class="seg-btn is-active" data-freedom="balanced" id="freedom-balanced">Balanced</button>
-            <button type="button" class="seg-btn" data-freedom="wide" id="freedom-wide">Wide</button>
+            <button type="button" class="seg-btn" data-freedom="balanced" id="freedom-balanced">Balanced</button>
+            <button type="button" class="seg-btn is-active" data-freedom="wide" id="freedom-wide">Wide Roam</button>
           </div>
         </section>
 
         <section class="panel-section">
-          <label for="world-event-select" class="field-label">World Broadcast (Windows Synced)</label>
+          <label for="world-event-select" class="field-label">CH 09 World Broadcast (Windows &amp; TV Synced)</label>
           <select id="world-event-select" class="select-control">
             <option value="rain_divert">Sector 4 Rain Reroute</option>
             <option value="solar_bloom">Orbital Mirror Dawn Test</option>
             <option value="compute_surge">Agent Grid Peak Load</option>
+            <option value="airship_regatta">Stratosphere Airship Parade</option>
+            <option value="market_flash">Synthetic Media Market Surge</option>
+            <option value="aurora_storm">Geomagnetic Aurora Ribbons</option>
+            <option value="custom" id="world-event-custom-opt" hidden>Custom World Dispatch</option>
           </select>
+          <form id="custom-world-form" class="inline-form">
+            <input
+              type="text"
+              id="custom-world-input"
+              class="text-control"
+              placeholder="Make something happen in the world…"
+              maxlength="140"
+              autocomplete="off"
+            />
+            <button type="submit" class="action-pill-btn">Air Live</button>
+          </form>
         </section>
 
         <section class="panel-section">
-          <h3>Companions &amp; B1 Agents</h3>
-          <div class="cast-list">
-            <button type="button" class="cast-btn" data-char="maya" data-room="sofa_pit" id="focus-char-maya">
-              <span class="cast-name">Maya</span>
-              <span class="cast-meta">Companion · Sofa Pit</span>
-            </button>
-            <button type="button" class="cast-btn" data-char="elena" data-room="sofa_pit" id="focus-char-elena">
-              <span class="cast-name">Elena</span>
-              <span class="cast-meta">World Watch · Sofa Pit</span>
+          <div class="section-head-row">
+            <h3>Floor B1 · Live Agent Ops</h3>
+            <button type="button" id="jump-b1-holo-btn" class="mini-link-btn">Visit B1 ↗</button>
+          </div>
+          <div id="b1-task-list" class="b1-task-list"></div>
+          <form id="b1-task-form" class="b1-task-form">
+            <input
+              type="text"
+              id="b1-task-input"
+              class="text-control"
+              placeholder="Assign a task to Floor B1…"
+              maxlength="120"
+              autocomplete="off"
+            />
+            <div class="b1-form-row">
+              <select id="b1-task-assignee" class="select-control select-compact" aria-label="Choose B1 agent">
+                <option value="vesper">Vesper · Architect</option>
+                <option value="atlas">Atlas · World Sim</option>
+                <option value="chloe">Chloe · Executive AI</option>
+              </select>
+              <button type="submit" class="action-pill-btn">Queue</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel-section">
+          <h3>Residents, B1 Agents &amp; Pets</h3>
+          <div class="cast-list" id="director-cast-list">
+            <button type="button" class="cast-btn" data-char="maya" data-room="kitchen_bar" id="focus-char-maya">
+              <img src="/assets/cast/maya_avatar.jpg" alt="" class="cast-mini-avatar" />
+              <span class="cast-info">
+                <span class="cast-name">Maya</span>
+                <span class="cast-meta">Companion · Kitchen &amp; Lounge</span>
+              </span>
             </button>
             <button type="button" class="cast-btn" data-char="chloe" data-room="night_studio" id="focus-char-chloe">
-              <span class="cast-name">Chloe</span>
-              <span class="cast-meta">AI Assistant · Studio</span>
+              <img src="/assets/cast/chloe_avatar.jpg" alt="" class="cast-mini-avatar" />
+              <span class="cast-info">
+                <span class="cast-name">Chloe</span>
+                <span class="cast-meta">Executive AI · Night Studio</span>
+              </span>
             </button>
-            <button type="button" class="cast-btn" data-char="vesper" data-room="agent_ops" id="focus-char-vesper">
-              <span class="cast-name">Vesper</span>
-              <span class="cast-meta">B1 Ops Lead · Below</span>
+            <button type="button" class="cast-btn" data-char="elena" data-room="media_wall" id="focus-char-elena">
+              <img src="/assets/cast/elena_avatar.jpg" alt="" class="cast-mini-avatar" />
+              <span class="cast-info">
+                <span class="cast-name">Elena</span>
+                <span class="cast-meta">World Strategist · Media Wall</span>
+              </span>
             </button>
-            <button type="button" class="cast-btn" data-char="atlas" data-room="agent_ops" id="focus-char-atlas">
-              <span class="cast-name">Atlas</span>
-              <span class="cast-meta">World Curator · Below</span>
+            <button type="button" class="cast-btn" data-char="vesper" data-room="b1_server_lounge" id="focus-char-vesper">
+              <img src="/assets/cast/vesper_avatar.jpg" alt="" class="cast-mini-avatar" />
+              <span class="cast-info">
+                <span class="cast-name">Vesper</span>
+                <span class="cast-meta">B1 Chief Architect · Lounge</span>
+              </span>
+            </button>
+            <button type="button" class="cast-btn" data-char="atlas" data-room="b1_holo_room" id="focus-char-atlas">
+              <img src="/assets/cast/atlas_avatar.jpg" alt="" class="cast-mini-avatar" />
+              <span class="cast-info">
+                <span class="cast-name">Atlas</span>
+                <span class="cast-meta">World Sim Director · Holo Room</span>
+              </span>
+            </button>
+            <button type="button" class="cast-btn" data-char="kuro" data-room="reading_alcove" id="focus-char-kuro">
+              <img src="/assets/cast/kuro_avatar.jpg" alt="" class="cast-mini-avatar" />
+              <span class="cast-info">
+                <span class="cast-name">Kuro</span>
+                <span class="cast-meta">Penthouse Cat · Reading Alcove</span>
+              </span>
+            </button>
+            <button type="button" class="cast-btn" data-char="biscuit" data-room="glass_balcony" id="focus-char-biscuit">
+              <img src="/assets/cast/biscuit_avatar.jpg" alt="" class="cast-mini-avatar" />
+              <span class="cast-info">
+                <span class="cast-name">Biscuit</span>
+                <span class="cast-meta">Penthouse Shiba · Sky Balcony</span>
+              </span>
             </button>
           </div>
         </section>
       </aside>
 
-      <!-- Companion & Agent Presence / Chat Card -->
+      <!-- Resident, Agent & Pet Conversation / Presence Card -->
       <aside id="character-card" class="character-card" aria-live="polite" hidden>
         <div class="char-card-top">
-          <div>
-            <h3 id="char-card-name">Maya</h3>
-            <p id="char-card-role" class="char-card-role">Companion · Rain Lounge</p>
+          <div class="char-identity">
+            <img id="char-card-avatar" class="char-avatar" src="/assets/cast/maya_avatar.jpg" alt="Maya" />
+            <div>
+              <h3 id="char-card-name">Maya</h3>
+              <p id="char-card-role" class="char-card-role">Companion</p>
+            </div>
           </div>
-          <button type="button" id="char-card-close" class="panel-close-btn" aria-label="Close conversation">×</button>
+          <div class="char-top-controls">
+            <button type="button" id="char-follow-btn" class="follow-toggle-btn">
+              Walk With Me
+            </button>
+            <button type="button" id="char-card-close" class="panel-close-btn" aria-label="Close conversation">×</button>
+          </div>
         </div>
-        <p id="char-card-line" class="char-card-line"></p>
+
+        <div id="char-chat-log" class="char-chat-log">
+          <p id="char-card-line" class="char-card-line"></p>
+        </div>
+
         <div class="char-card-actions">
           <button type="button" id="char-next-line-btn" class="subtle-action-btn">Another thought</button>
           <span id="char-card-activity" class="char-activity"></span>
         </div>
-        <div class="quick-prompts">
-          <button type="button" class="quick-prompt-btn" data-prompt="What's on the news?">What's on the news?</button>
-          <button type="button" class="quick-prompt-btn" data-prompt="How's Floor B1?">How's Floor B1?</button>
-          <button type="button" class="quick-prompt-btn" data-prompt="Where should the pets sleep?">Pets?</button>
-        </div>
+
+        <div id="char-quick-prompts" class="quick-prompts"></div>
+
         <form id="char-chat-form" class="char-chat-form">
           <input
             type="text"
             id="char-chat-input"
             class="char-chat-input"
-            placeholder="Talk to them…"
+            placeholder="Talk or interact…"
             maxlength="280"
             autocomplete="off"
           />
@@ -230,41 +349,60 @@
         </form>
       </aside>
 
-      <!-- Subtle bottom-left hint -->
+      <!-- Subtle bottom-center controls hint -->
       <div id="controls-hint" class="controls-hint">
-        <span>W/S or Scroll to walk</span>
+        <span>Click floor or WASD to walk</span>
         <span class="dot">·</span>
-        <span>A/D or Drag to look around</span>
+        <span>Drag or press F to look freely</span>
         <span class="dot">·</span>
-        <span>Click portals &amp; residents</span>
+        <span>Click 3D companions, pets &amp; portals</span>
         <button type="button" id="hint-dismiss-btn" class="hint-close" aria-label="Dismiss hint">×</button>
       </div>
 
-      <!-- Bottom Grouped Floor & Room Rail Strip -->
+      <!-- Bottom Grouped Floor & 16-Room Navigator -->
       <nav class="hud-bottom" aria-label="Penthouse floors and room rail">
-        <div id="zone-nav" class="zone-nav">
-          <button type="button" class="zone-pill" data-room="elevator_foyer" id="room-btn-elevator_foyer">Foyer</button>
-          <button type="button" class="zone-pill is-active" data-room="rain_lounge" id="room-btn-rain_lounge">Rain Lounge</button>
-          <button type="button" class="zone-pill" data-room="sofa_pit" id="room-btn-sofa_pit">Sofa Pit</button>
-          <button type="button" class="zone-pill" data-room="reading_alcove" id="room-btn-reading_alcove">Alcove</button>
-          <button type="button" class="zone-pill" data-room="kitchen_bar" id="room-btn-kitchen_bar">Kitchen</button>
-          <span class="nav-sep" aria-hidden="true"></span>
-          <button type="button" class="zone-pill" data-room="mezzanine_balcony" id="room-btn-mezzanine_balcony">Mezzanine</button>
-          <button type="button" class="zone-pill" data-room="night_studio" id="room-btn-night_studio">Studio</button>
-          <button type="button" class="zone-pill" data-room="master_suite" id="room-btn-master_suite">Suite</button>
-          <button type="button" class="zone-pill" data-room="spa_bath" id="room-btn-spa_bath">Spa Bath</button>
-          <span class="nav-sep" aria-hidden="true"></span>
-          <button type="button" class="zone-pill zone-pill-b1" data-room="agent_ops" id="room-btn-agent_ops">B1 Agent Ops</button>
+        <div class="bottom-bar-row">
+          <div class="floor-filter" role="group" aria-label="Filter rooms by floor">
+            <button type="button" class="floor-tab is-active" data-floor-filter="all">All</button>
+            <button type="button" class="floor-tab" data-floor-filter="p1">P1</button>
+            <button type="button" class="floor-tab" data-floor-filter="p2">P2</button>
+            <button type="button" class="floor-tab floor-tab-b1" data-floor-filter="b1">B1</button>
+          </div>
+
+          <div id="zone-nav" class="zone-nav">
+            <!-- P1 Main (7) -->
+            <button type="button" class="zone-pill" data-floor="p1" data-room="elevator_foyer" id="room-btn-elevator_foyer">Foyer</button>
+            <button type="button" class="zone-pill is-active" data-floor="p1" data-room="rain_lounge" id="room-btn-rain_lounge">Rain Lounge</button>
+            <button type="button" class="zone-pill" data-floor="p1" data-room="sofa_pit" id="room-btn-sofa_pit">Sofa Pit</button>
+            <button type="button" class="zone-pill" data-floor="p1" data-room="glass_balcony" id="room-btn-glass_balcony">Sky Balcony</button>
+            <button type="button" class="zone-pill" data-floor="p1" data-room="media_wall" id="room-btn-media_wall">Media Wall</button>
+            <button type="button" class="zone-pill" data-floor="p1" data-room="reading_alcove" id="room-btn-reading_alcove">Alcove</button>
+            <button type="button" class="zone-pill" data-floor="p1" data-room="kitchen_bar" id="room-btn-kitchen_bar">Kitchen</button>
+            <span class="nav-sep" data-sep="p1-p2" aria-hidden="true"></span>
+            <!-- P2 Suite & Stairs (6) -->
+            <button type="button" class="zone-pill" data-floor="p2" data-room="spiral_stair_landing" id="room-btn-spiral_stair_landing">Spiral Stairs</button>
+            <button type="button" class="zone-pill" data-floor="p2" data-room="mezzanine_balcony" id="room-btn-mezzanine_balcony">Mezzanine</button>
+            <button type="button" class="zone-pill" data-floor="p2" data-room="night_studio" id="room-btn-night_studio">Studio</button>
+            <button type="button" class="zone-pill" data-floor="p2" data-room="master_suite" id="room-btn-master_suite">Master Suite</button>
+            <button type="button" class="zone-pill" data-floor="p2" data-room="dressing_lounge" id="room-btn-dressing_lounge">Wardrobe</button>
+            <button type="button" class="zone-pill" data-floor="p2" data-room="spa_bath" id="room-btn-spa_bath">Spa Bath</button>
+            <span class="nav-sep" data-sep="p2-b1" aria-hidden="true"></span>
+            <!-- Floor B1 Agent Sanctuary (3) -->
+            <button type="button" class="zone-pill zone-pill-b1" data-floor="b1" data-room="agent_ops" id="room-btn-agent_ops">B1 Ops</button>
+            <button type="button" class="zone-pill zone-pill-b1" data-floor="b1" data-room="b1_holo_room" id="room-btn-b1_holo_room">B1 World Sim</button>
+            <button type="button" class="zone-pill zone-pill-b1" data-floor="b1" data-room="b1_server_lounge" id="room-btn-b1_server_lounge">B1 Lounge</button>
+          </div>
         </div>
+
         <div class="scrubber-wrap">
           <input
             type="range"
             id="rail-progress-slider"
             min="0"
-            max="9"
+            max="15"
             step="0.01"
             value="1"
-            aria-label="Walkthrough path progress"
+            aria-label="Walkthrough path progress across 16 spaces"
           />
         </div>
       </nav>

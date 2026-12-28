@@ -1,12 +1,12 @@
 {
   "name": "skyline-penthouse-walkthrough",
-  "version": "1.0.0",
+  "version": "3.0.0",
   "private": true,
-  "description": "Walkable two-story 3D penthouse space with railed spline exploration, director lighting moods, and 2.5D photorealistic characters.",
+  "description": "Walkable sixteen-room 3D penthouse and Floor B1 Agent Ops sanctuary with free-roam depth parallax, embodied companions and pets, and live world broadcasts.",
   "type": "module",
   "scripts": {
     "start": "node server.js",
-    "check": "node --check server.js && node --check public/js/main.js && node --check public/js/rooms.js && node --check public/js/depthWorld.js && node --check public/js/companionDialogue.js && node --check public/js/audio.js"
+    "check": "node --check server.js && node --check public/js/main.js && node --check public/js/rooms.js && node --check public/js/depthWorld.js && node --check public/js/cast3d.js && node --check public/js/worldSim.js && node --check public/js/companionDialogue.js && node --check public/js/audio.js"
   },
   "dependencies": {
     "express": "^4.21.2",
