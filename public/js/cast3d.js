@@ -187,6 +187,21 @@ export class Cast3DManager {
     return promise;
   }
 
+  async registerCustomCast(entry) {
+    await this.loadManifest();
+    if (!this.manifest) this.manifest = {};
+    this.manifest[entry.id] = {
+      id: entry.id,
+      image: entry.image,
+      depth: entry.depth,
+      avatar: entry.avatarUrl || entry.avatar,
+      aspect: entry.aspect || 0.45,
+    };
+    this.actors.delete(entry.id);
+    this.loadingPromises.delete(entry.id);
+    return this.ensureActor(entry.id);
+  }
+
   prefetchAll() {
     this.loadManifest().then((m) => {
       Object.keys(m).forEach((id) => {
@@ -200,6 +215,66 @@ export class Cast3DManager {
       actor.group.visible = false;
     }
     this.activeList = [];
+  }
+
+  async syncForShell3D(shellPositions, playerPos, playerYaw, followingIds, profiles) {
+    this.hideAll();
+    const active = [];
+    const allIds = new Set([
+      ...Object.keys(shellPositions || {}),
+      ...Array.from(followingIds || []),
+    ]);
+
+    for (const id of allIds) {
+      const actor = await this.ensureActor(id);
+      if (!actor) continue;
+      const prof = profiles[id] || {};
+      const isPet = prof.kind === 'pet';
+      const isFollower = followingIds.has(id);
+      const home = shellPositions[id] || { x: -2.2, y: 0.0, z: 1.0, height: isPet ? 0.52 : 1.66 };
+      const figureHeight = home.height || (isPet ? 0.52 : 1.66);
+
+      let fx = home.x;
+      let fy = home.y;
+      let fz = home.z;
+      if (isFollower && playerPos) {
+        const sideSign = isPet ? -0.78 : 0.88;
+        const fwdDist = isPet ? 1.55 : 1.85;
+        const fwdX = -Math.sin(playerYaw);
+        const fwdZ = -Math.cos(playerYaw);
+        const rightX = Math.cos(playerYaw);
+        const rightZ = -Math.sin(playerYaw);
+        fx = playerPos.x + fwdX * fwdDist + rightX * sideSign;
+        fy = playerPos.y;
+        fz = playerPos.z + fwdZ * fwdDist + rightZ * sideSign;
+      }
+
+      const footWorld = new THREE.Vector3(fx, fy, fz);
+      actor.group.position.copy(footWorld);
+      actor.group.scale.setScalar(figureHeight);
+      const dx = (playerPos ? playerPos.x : 0) - fx;
+      const dz = (playerPos ? playerPos.z : 3) - fz;
+      actor.currentYaw = Math.atan2(dx, dz);
+      actor.group.rotation.set(0, actor.currentYaw, 0);
+      actor.group.visible = true;
+
+      const headWorldPos = new THREE.Vector3(fx, fy + figureHeight * 1.05, fz);
+      active.push({
+        id,
+        name: prof.name || id,
+        role: isFollower ? 'Walking with you' : prof.role || '',
+        kind: prof.kind || 'companion',
+        isFollower,
+        inShell3D: true,
+        actor,
+        figureHeight,
+        footWorld,
+        headWorldPos,
+      });
+    }
+
+    this.activeList = active;
+    return active;
   }
 
   async syncForRoom(config, world, followingIds, profiles) {
@@ -256,13 +331,12 @@ export class Cast3DManager {
 
     for (const p of placements) {
       const actor = await this.ensureActor(p.id);
-      // Guard against stale async completion if user already switched rooms
       if (!actor || world.activeConfig?.id !== config.id) continue;
 
       const footWorld = world.projectUvToWorld(p.footU, p.footV, p.forwardPull || 0.26);
       const dist = Math.max(1.25, Math.abs(footWorld.z));
       const photoSpanY = 2.0 * dist * tanHalfRoomFov;
-      const hFrac = p.heightFrac || DEFAULT_HEIGHT_FRAC[p.id] || 0.52;
+      const hFrac = p.heightFrac || DEFAULT_HEIGHT_FRAC[p.id] || 0.48;
       const figureHeight = hFrac * photoSpanY;
 
       actor.group.position.copy(footWorld);
@@ -281,6 +355,7 @@ export class Cast3DManager {
         role: p.isFollower ? 'Walking with you' : p.role || prof.role || '',
         kind: prof.kind || 'companion',
         isFollower: Boolean(p.isFollower),
+        inShell3D: false,
         actor,
         figureHeight,
         footWorld,
@@ -300,12 +375,34 @@ export class Cast3DManager {
     return hits[0].object.userData.castId || null;
   }
 
-  update(time, dt, camera) {
+  update(time, dt, camera, shellFollowTarget = null) {
     if (this.activeList.length === 0) return;
+
+    const camPos = new THREE.Vector3();
+    camera.getWorldPosition(camPos);
 
     for (const item of this.activeList) {
       const { actor, figureHeight, footWorld, headWorldPos } = item;
       const isPet = item.kind === 'pet';
+
+      // In 3D Penthouse Shell mode, followers smoothly walk alongside the player across floors
+      if (item.inShell3D && item.isFollower && shellFollowTarget) {
+        const sideSign = isPet ? -0.78 : 0.88;
+        const fwdDist = isPet ? 1.55 : 1.85;
+        const yaw = shellFollowTarget.yaw || 0;
+        const goalX = shellFollowTarget.x - Math.sin(yaw) * fwdDist + Math.cos(yaw) * sideSign;
+        const goalZ = shellFollowTarget.z - Math.cos(yaw) * fwdDist - Math.sin(yaw) * sideSign;
+        const goalY = shellFollowTarget.y;
+        const distSq = (goalX - footWorld.x) ** 2 + (goalZ - footWorld.z) ** 2;
+        const followRate = Math.abs(goalY - footWorld.y) > 1.2 ? 8.0 : distSq > 0.35 ? 2.4 : 0.0;
+        if (followRate > 0) {
+          const alpha = 1 - Math.exp(-followRate * dt);
+          footWorld.x = THREE.MathUtils.lerp(footWorld.x, goalX, alpha);
+          footWorld.y = THREE.MathUtils.lerp(footWorld.y, goalY, alpha);
+          footWorld.z = THREE.MathUtils.lerp(footWorld.z, goalZ, alpha);
+          actor.group.position.copy(footWorld);
+        }
+      }
 
       // Subtle living breathing & micro-sway in 3D relief vertices
       const posAttr = actor.figureMesh.geometry.attributes.position;
@@ -324,11 +421,20 @@ export class Cast3DManager {
       }
       posAttr.needsUpdate = true;
 
-      // Damped spatial awareness yaw toward viewer camera without flat billboarding
-      const relX = camera.position.x - footWorld.x;
-      const relZ = Math.max(0.8, camera.position.z - footWorld.z);
-      const desiredYaw = THREE.MathUtils.clamp(Math.atan2(relX * 0.62, relZ), -0.34, 0.34);
-      actor.currentYaw = THREE.MathUtils.lerp(actor.currentYaw, desiredYaw, 1 - Math.exp(-4.0 * dt));
+      if (item.inShell3D) {
+        const relX = camPos.x - footWorld.x;
+        const relZ = camPos.z - footWorld.z;
+        const desiredYaw = Math.atan2(relX, relZ);
+        let diff = desiredYaw - actor.currentYaw;
+        while (diff > Math.PI) diff -= Math.PI * 2;
+        while (diff < -Math.PI) diff += Math.PI * 2;
+        actor.currentYaw += diff * (1 - Math.exp(-5.0 * dt));
+      } else {
+        const relX = camPos.x - footWorld.x;
+        const relZ = Math.max(0.8, camPos.z - footWorld.z);
+        const desiredYaw = THREE.MathUtils.clamp(Math.atan2(relX * 0.62, relZ), -0.34, 0.34);
+        actor.currentYaw = THREE.MathUtils.lerp(actor.currentYaw, desiredYaw, 1 - Math.exp(-4.0 * dt));
+      }
       actor.group.rotation.y = actor.currentYaw;
 
       headWorldPos.set(footWorld.x, footWorld.y + figureHeight * 1.04, footWorld.z);

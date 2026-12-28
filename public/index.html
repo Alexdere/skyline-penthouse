@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Skyline Penthouse — Interactive 3D Sanctuary</title>
+    <title>Skyline Penthouse — Hybrid 3D Sanctuary &amp; Studio</title>
     <meta
       name="description"
-      content="Explore a sixteen-room two-story rainy-night penthouse and private Floor B1 Agent Ops sanctuary with free-roam depth movement, embodied companions and pets, and live world broadcasts."
+      content="Personal 3-level 3D penthouse sanctuary combining a unified 1:1 3D architectural model, photorealistic depth-projected Flow lenses, live 3D model and image importing, Work Desk mode, and WebXR VR walking."
     />
     <link rel="stylesheet" href="/styles.css" />
     <script type="importmap">
@@ -24,22 +24,35 @@
         <canvas id="penthouse-canvas"></canvas>
         <div id="mood-veil" class="mood-veil" aria-hidden="true"></div>
         <canvas id="rain-canvas" class="rain-canvas" aria-hidden="true"></canvas>
-        <!-- Projected 3D depth-anchored portal rings, resident pins & dollhouse beacons -->
         <div id="spatial-overlay" class="spatial-overlay" aria-live="polite"></div>
       </main>
 
-      <!-- Subtle loading veil -->
+      <!-- Subtle initial loading veil -->
       <div id="loading-overlay" role="status" aria-live="polite">
         <div class="loading-inner">
           <div class="loading-line"></div>
           <p class="loading-title">Skyline Penthouse</p>
-          <p class="loading-sub" id="loading-status">Entering the Rain Lounge…</p>
+          <p class="loading-sub" id="loading-status">Preparing 3-level 3D sanctuary &amp; Flow lenses…</p>
         </div>
       </div>
 
       <!-- Minimal floating top header -->
       <header class="hud-top">
         <div class="brand-cluster">
+          <button
+            type="button"
+            id="menu-open-btn"
+            class="menu-pill-btn"
+            title="Open Sanctuary Main Menu &amp; Asset Studio (Esc)"
+          >
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true">
+              <circle cx="4" cy="4" r="1.6" />
+              <circle cx="12" cy="4" r="1.6" />
+              <circle cx="4" cy="12" r="1.6" />
+              <circle cx="12" cy="12" r="1.6" />
+            </svg>
+            <span>Menu</span>
+          </button>
           <h1 class="brand-title">Skyline Penthouse</h1>
           <span class="zone-divider" aria-hidden="true"></span>
           <span id="current-floor-badge" class="floor-badge">P1 · Main</span>
@@ -53,16 +66,31 @@
           ></button>
         </div>
 
-        <nav class="mode-switch" aria-label="View mode">
-          <button type="button" id="mode-walk-btn" class="mode-btn is-active" aria-pressed="true">
-            Walk
+        <nav class="mode-switch" aria-label="Spatial engine mode">
+          <button
+            type="button"
+            id="mode-hybrid-btn"
+            class="mode-btn is-active"
+            aria-pressed="true"
+            title="Walk continuously across the unified 3-level 3D model linked to Flow Photo Lenses"
+          >
+            3D Penthouse
+          </button>
+          <button
+            type="button"
+            id="mode-walk-btn"
+            class="mode-btn"
+            aria-pressed="false"
+            title="Photorealistic 3D Depth-Projected Flow Lenses"
+          >
+            Photo Lenses
           </button>
           <button
             type="button"
             id="mode-freelook-btn"
             class="mode-btn"
             aria-pressed="false"
-            title="Wide Free-Look &amp; Roam (Shortcut: F)"
+            title="Wide Free-Look (Shortcut: F)"
           >
             Free-Look
           </button>
@@ -75,6 +103,35 @@
         </nav>
 
         <div class="top-actions">
+          <button
+            type="button"
+            id="studio-quick-btn"
+            class="icon-pill-btn"
+            title="Import 3D Models (.glb, .obj) or Room/Character Images"
+          >
+            <span>+ Import</span>
+          </button>
+
+          <button
+            type="button"
+            id="work-desk-btn"
+            class="icon-pill-btn"
+            aria-expanded="false"
+            title="Open Work &amp; Dream Desk (Focus Timer &amp; Notes)"
+          >
+            <span>Work</span>
+          </button>
+
+          <button
+            type="button"
+            id="vr-toggle-btn"
+            class="icon-pill-btn"
+            aria-pressed="false"
+            title="Enter VR / 1:1 Scale Walkthrough"
+          >
+            <span>VR</span>
+          </button>
+
           <button
             type="button"
             id="zoom-toggle-btn"
@@ -103,11 +160,11 @@
             aria-pressed="false"
             title="Toggle spatial rain &amp; room ambience"
           >
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M11 5L6 9H2v6h4l5 4V5z" />
               <path class="wave-icon" d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14" />
             </svg>
-            <span id="audio-label">Sound Off</span>
+            <span id="audio-label">Sound</span>
           </button>
 
           <button
@@ -117,18 +174,42 @@
             aria-expanded="false"
             aria-controls="director-panel"
           >
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="4" y1="7" x2="20" y2="7" />
-              <line x1="4" y1="12" x2="20" y2="12" />
-              <line x1="4" y1="17" x2="20" y2="17" />
-              <circle cx="9" cy="7" r="2" fill="currentColor" />
-              <circle cx="15" cy="12" r="2" fill="currentColor" />
-              <circle cx="11" cy="17" r="2" fill="currentColor" />
-            </svg>
             <span>Director</span>
           </button>
         </div>
       </header>
+
+      <!-- Hybrid 3D <-> Flow Photo Lens Contextual Bridge Pill -->
+      <div id="lens-bridge-pill" class="lens-bridge-pill" hidden>
+        <span id="lens-bridge-label" class="lens-bridge-label">Rain Lounge Lens</span>
+        <button type="button" id="lens-bridge-btn" class="lens-bridge-btn">
+          Enter Photo Lens (E)
+        </button>
+      </div>
+
+      <!-- In-World 3D Imported Object Placement & Transform Gizmo Bar -->
+      <div id="prop-gizmo-bar" class="prop-gizmo-bar" hidden>
+        <span id="gizmo-prop-name" class="gizmo-prop-name">3D Object</span>
+        <div class="gizmo-group">
+          <button type="button" class="gizmo-btn" data-gizmo-move="left" title="Move West">←</button>
+          <button type="button" class="gizmo-btn" data-gizmo-move="forward" title="Move North">↑</button>
+          <button type="button" class="gizmo-btn" data-gizmo-move="back" title="Move South">↓</button>
+          <button type="button" class="gizmo-btn" data-gizmo-move="right" title="Move East">→</button>
+          <button type="button" class="gizmo-btn" data-gizmo-move="down" title="Lower">Y−</button>
+          <button type="button" class="gizmo-btn" data-gizmo-move="up" title="Raise">Y+</button>
+        </div>
+        <div class="gizmo-group">
+          <button type="button" class="gizmo-btn" data-gizmo-rot="-22.5" title="Rotate Left">↺</button>
+          <button type="button" class="gizmo-btn" data-gizmo-rot="22.5" title="Rotate Right">↻</button>
+          <button type="button" class="gizmo-btn" data-gizmo-scale="0.88" title="Smaller">−</button>
+          <button type="button" class="gizmo-btn" data-gizmo-scale="1.14" title="Larger">+</button>
+        </div>
+        <div class="gizmo-group">
+          <button type="button" id="gizmo-dup-btn" class="gizmo-btn">Copy</button>
+          <button type="button" id="gizmo-del-btn" class="gizmo-btn gizmo-danger">Delete</button>
+          <button type="button" id="gizmo-close-btn" class="gizmo-btn">Done</button>
+        </div>
+      </div>
 
       <!-- Live World Broadcast News OLED Pill -->
       <aside id="broadcast-pill" class="broadcast-pill" aria-label="Live World Broadcast">
@@ -162,6 +243,39 @@
         </div>
       </aside>
 
+      <!-- Night Studio "Work & Dream Desk" Focus + Notes Panel -->
+      <aside id="work-desk-panel" class="work-desk-panel" aria-label="Work and Dream Desk" hidden>
+        <div class="panel-header">
+          <div>
+            <h2>Work &amp; Dream Desk</h2>
+            <p class="work-sub">P2 Night Studio · 60th Floor Sanctuary</p>
+          </div>
+          <button type="button" id="work-desk-close" class="panel-close-btn" aria-label="Close Work Desk">×</button>
+        </div>
+
+        <div class="work-timer-card">
+          <div class="work-mode-pills">
+            <button type="button" class="work-mode-tab is-active" data-work-mode="focus">Focus · 25m</button>
+            <button type="button" class="work-mode-tab" data-work-mode="dream">Dream · 10m</button>
+          </div>
+          <div id="work-timer-display" class="work-timer-display">25:00</div>
+          <div class="work-timer-actions">
+            <button type="button" id="work-timer-toggle" class="action-pill-btn">Start Session</button>
+            <button type="button" id="work-timer-reset" class="subtle-action-btn">Reset</button>
+            <button type="button" id="work-jump-studio" class="mini-link-btn">Sit at Desk ↗</button>
+          </div>
+        </div>
+
+        <label for="work-notes-input" class="field-label">Sanctuary Scratchpad (Saved)</label>
+        <textarea
+          id="work-notes-input"
+          class="work-notes-area"
+          rows="7"
+          placeholder="Write notes, creative plans, or instructions for your Floor B1 agents…"
+        ></textarea>
+        <p id="work-save-hint" class="work-save-hint">Saved to your penthouse</p>
+      </aside>
+
       <!-- Collapsible Director, World Sim & B1 Ops Panel -->
       <aside id="director-panel" class="director-panel" aria-label="Director controls" hidden>
         <div class="panel-header">
@@ -193,7 +307,7 @@
 
         <section class="panel-section">
           <h3>Interior Roam Freedom</h3>
-          <p class="section-hint">Click any open floor to walk there, drag to look around, or press F for Free-Look.</p>
+          <p class="section-hint">Walk freely across the 3-level 3D floorplan or lean inside each Flow lens.</p>
           <div class="segmented-row" role="group" aria-label="Interior roam freedom preset" id="pocket-radius-select">
             <button type="button" class="seg-btn" data-freedom="guided" id="freedom-guided">Guided</button>
             <button type="button" class="seg-btn" data-freedom="balanced" id="freedom-balanced">Balanced</button>
@@ -258,14 +372,14 @@
               <img src="/assets/cast/maya_avatar.jpg" alt="" class="cast-mini-avatar" />
               <span class="cast-info">
                 <span class="cast-name">Maya</span>
-                <span class="cast-meta">Companion · Kitchen &amp; Lounge</span>
+                <span class="cast-meta">Companion · Rain Lounge &amp; Kitchen</span>
               </span>
             </button>
             <button type="button" class="cast-btn" data-char="chloe" data-room="night_studio" id="focus-char-chloe">
               <img src="/assets/cast/chloe_avatar.jpg" alt="" class="cast-mini-avatar" />
               <span class="cast-info">
                 <span class="cast-name">Chloe</span>
-                <span class="cast-meta">Executive AI · Night Studio</span>
+                <span class="cast-meta">Executive AI · P2 Night Studio</span>
               </span>
             </button>
             <button type="button" class="cast-btn" data-char="elena" data-room="media_wall" id="focus-char-elena">
@@ -349,17 +463,185 @@
         </form>
       </aside>
 
+      <!-- Sanctuary Main Menu & 3D / Image Asset Studio Hub -->
+      <div id="main-menu-overlay" class="main-menu-overlay" role="dialog" aria-modal="true" aria-labelledby="menu-hero-title">
+        <div class="main-menu-card">
+          <div class="menu-top-bar">
+            <div>
+              <span class="menu-eyebrow">60TH FLOOR · PRIVATE SPATIAL SANCTUARY</span>
+              <h2 id="menu-hero-title" class="menu-title">Skyline Penthouse</h2>
+            </div>
+            <div class="menu-tabs" role="tablist">
+              <button type="button" class="menu-tab is-active" data-menu-tab="home" role="tab" aria-selected="true">
+                Sanctuary Hub
+              </button>
+              <button type="button" class="menu-tab" data-menu-tab="import" role="tab" aria-selected="false">
+                Add Images &amp; 3D Models
+              </button>
+              <button type="button" class="menu-tab" data-menu-tab="pipeline" role="tab" aria-selected="false">
+                Scene &amp; Pipeline
+              </button>
+            </div>
+            <button type="button" id="menu-close-btn" class="menu-resume-btn">
+              Enter Sanctuary →
+            </button>
+          </div>
+
+          <!-- TAB 1: Sanctuary Hub ("Home Away From Home") -->
+          <section id="menu-pane-home" class="menu-pane">
+            <p class="menu-lead">
+              Your finite, high-craft home above a living rainy metropolis—unifying a continuous three-level 1:1 3D architectural model with your photorealistic Flow lenses, companions, pets, working B1 agents, and VR walking.
+            </p>
+            <div class="hub-cards-grid">
+              <button type="button" id="hub-enter-hybrid" class="hub-mode-card is-featured">
+                <span class="hub-card-tag">BEST OF BOTH WORLDS · DEFAULT</span>
+                <h3>Hybrid 3D Penthouse</h3>
+                <p>
+                  Walk freely in 6-DOF across the unified 3-story 3D apartment (P1, Spiral Stairs, P2 Suite &amp; B1 Elevator), place 3D objects anywhere, and press <strong>E</strong> at any floor ring to step inside its photorealistic Flow lens.
+                </p>
+              </button>
+
+              <button type="button" id="hub-enter-lenses" class="hub-mode-card">
+                <span class="hub-card-tag">16+ DEPTH-3D SPACES</span>
+                <h3>Cinema Flow Photo Lenses</h3>
+                <p>
+                  Explore every room in pure high-resolution 3D depth relief with curved peripheral look wrap, live CH 09 wall broadcast, and room-to-room portals.
+                </p>
+              </button>
+
+              <button type="button" id="hub-enter-work" class="hub-mode-card">
+                <span class="hub-card-tag">FOCUS &amp; DREAM</span>
+                <h3>Night Studio Work Desk</h3>
+                <p>
+                  Settle at your P2 rainy-window desk with a focus/dream timer, persistent sanctuary notes, warm vinyl &amp; rain acoustics, and Floor B1 agent telemetry.
+                </p>
+              </button>
+
+              <button type="button" id="hub-enter-vr" class="hub-mode-card">
+                <span class="hub-card-tag">1:1 EYE-LEVEL SCALE</span>
+                <h3>Walk Around in VR</h3>
+                <p>
+                  Launch an immersive WebXR headset walkthrough with controller teleport &amp; smooth thumbstick walk, or preview 1:1 VR eye-level locomotion right on desktop.
+                </p>
+              </button>
+            </div>
+          </section>
+
+          <!-- TAB 2: Add Images & 3D Models (Asset Importer Studio) -->
+          <section id="menu-pane-import" class="menu-pane" hidden>
+            <div class="studio-split">
+              <div class="studio-left">
+                <h3 class="studio-subhead">Import 3D Object or Image</h3>
+                <label for="studio-file-input" id="studio-dropzone" class="studio-dropzone">
+                  <span class="drop-title" id="studio-drop-title">Drop a 3D Model or Image here, or click to browse</span>
+                  <span class="drop-formats">
+                    Accepts 3D Models (<strong>.glb, .gltf, .obj, .stl, .ply, .fbx</strong>) &amp; Images (<strong>.jpg, .png, .webp</strong>)
+                  </span>
+                  <input
+                    type="file"
+                    id="studio-file-input"
+                    accept=".glb,.gltf,.obj,.stl,.ply,.fbx,.blend,.png,.jpg,.jpeg,.webp"
+                    hidden
+                  />
+                </label>
+
+                <form id="studio-import-form" class="studio-form">
+                  <div class="studio-form-row">
+                    <div>
+                      <label for="studio-import-kind" class="field-label">How to Integrate</label>
+                      <select id="studio-import-kind" class="select-control">
+                        <option value="auto">Auto-Detect from File</option>
+                        <option value="model3d">3D Furniture / Object / Mesh (.glb, .obj, .stl, .ply, .fbx)</option>
+                        <option value="room">New Walkable 3D Room Lens (Flow Image → Depth 3D)</option>
+                        <option value="cast">New 3D Companion / Agent / Pet (Portrait → 3D Cutout)</option>
+                        <option value="artwork">Framed Sanctuary Wall Artwork (Image)</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label for="studio-target-zone" class="field-label">Place In</label>
+                      <select id="studio-target-zone" class="select-control">
+                        <option value="current">Current Position</option>
+                        <option value="rain_lounge">P1 · Rain Lounge</option>
+                        <option value="glass_balcony">P1 · Sky-Terrace Balcony</option>
+                        <option value="media_wall">P1 · Cinema &amp; Media Wall</option>
+                        <option value="night_studio">P2 · Night Studio</option>
+                        <option value="master_suite">P2 · Master Suite</option>
+                        <option value="b1_holo_room">B1 · World Sim Holo Room</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="studio-form-row">
+                    <div>
+                      <label for="studio-asset-label" class="field-label">Name / Title</label>
+                      <input
+                        type="text"
+                        id="studio-asset-label"
+                        class="text-control"
+                        placeholder="e.g. Eames Lounge Chair, Zen Garden Room, Nova…"
+                        maxlength="60"
+                      />
+                    </div>
+                    <div>
+                      <label for="studio-cast-kind" class="field-label">If Character / Pet</label>
+                      <select id="studio-cast-kind" class="select-control">
+                        <option value="companion">Companion</option>
+                        <option value="assistant">AI Assistant</option>
+                        <option value="agent">Floor B1 Agent</option>
+                        <option value="pet">Penthouse Pet</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="studio-submit-row">
+                    <button type="submit" id="studio-import-submit" class="action-pill-btn">
+                      Compile &amp; Add to Penthouse
+                    </button>
+                    <span id="studio-import-status" class="studio-status-msg">Ready for 3D models &amp; images.</span>
+                  </div>
+                </form>
+              </div>
+
+              <div class="studio-right">
+                <h3 class="studio-subhead">Quick-Spawn Curated 3D Objects (.GLB)</h3>
+                <p class="section-hint">
+                  Drop pre-baked 3D objects right in front of you, then click any object in 3D Penthouse mode to move, rotate, scale, or duplicate it.
+                </p>
+                <div id="builtin-props-grid" class="builtin-props-grid"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 3: Hooked-Up System Pipeline & Placed Assets -->
+          <section id="menu-pane-pipeline" class="menu-pane" hidden>
+            <div class="studio-split">
+              <div>
+                <h3 class="studio-subhead">Connected Spatial &amp; 3D Pipeline Tools</h3>
+                <p class="section-hint">
+                  Hooked directly into the sanctuary server &amp; CLI so any image or 3D file you feed is automatically converted and lit.
+                </p>
+                <div id="studio-tools-grid" class="tools-status-grid"></div>
+              </div>
+              <div>
+                <h3 class="studio-subhead">Placed 3D Objects &amp; Custom Imports</h3>
+                <div id="studio-scene-list" class="studio-scene-list"></div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
       <!-- Subtle bottom-center controls hint -->
       <div id="controls-hint" class="controls-hint">
-        <span>Click floor or WASD to walk</span>
+        <span>WASD or Click floor to walk in 3D</span>
         <span class="dot">·</span>
-        <span>Drag or press F to look freely</span>
+        <span>Press E at rings for Flow Photo Lens</span>
         <span class="dot">·</span>
-        <span>Click 3D companions, pets &amp; portals</span>
+        <span>Esc for Main Menu &amp; 3D Importer</span>
         <button type="button" id="hint-dismiss-btn" class="hint-close" aria-label="Dismiss hint">×</button>
       </div>
 
-      <!-- Bottom Grouped Floor & 16-Room Navigator -->
+      <!-- Bottom Grouped Floor & 16+ Room Navigator -->
       <nav class="hud-bottom" aria-label="Penthouse floors and room rail">
         <div class="bottom-bar-row">
           <div class="floor-filter" role="group" aria-label="Filter rooms by floor">
@@ -402,7 +684,7 @@
             max="15"
             step="0.01"
             value="1"
-            aria-label="Walkthrough path progress across 16 spaces"
+            aria-label="Walkthrough path progress across spaces"
           />
         </div>
       </nav>

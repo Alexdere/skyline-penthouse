@@ -1,12 +1,12 @@
 {
   "name": "skyline-penthouse-walkthrough",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "private": true,
-  "description": "Walkable sixteen-room 3D penthouse and Floor B1 Agent Ops sanctuary with free-roam depth parallax, embodied companions and pets, and live world broadcasts.",
+  "description": "Hybrid 3-level 3D penthouse sanctuary & asset studio combining a unified 1:1 3D architectural GLB model, photorealistic depth-projected Flow lenses, live 3D/image importing, Work Desk mode, and WebXR VR walking.",
   "type": "module",
   "scripts": {
     "start": "node server.js",
-    "check": "node --check server.js && node --check public/js/main.js && node --check public/js/rooms.js && node --check public/js/depthWorld.js && node --check public/js/cast3d.js && node --check public/js/worldSim.js && node --check public/js/companionDialogue.js && node --check public/js/audio.js"
+    "check": "node --check server.js && node --check public/js/main.js && node --check public/js/rooms.js && node --check public/js/depthWorld.js && node --check public/js/penthouseShell3d.js && node --check public/js/webxrController.js && node --check public/js/studioClient.js && node --check public/js/cast3d.js && node --check public/js/worldSim.js && node --check public/js/companionDialogue.js && node --check public/js/audio.js"
   },
   "dependencies": {
     "express": "^4.21.2",

@@ -275,6 +275,22 @@ export class DepthWorldEngine {
     this.activeConfig = null;
     this.crossfade = 1.0;
     this.transitionSpeed = 2.2;
+    this.enabled = true;
+  }
+
+  setVisible(visible) {
+    this.enabled = Boolean(visible);
+    if (!this.enabled) {
+      this.frontMesh.visible = false;
+      this.backMesh.visible = false;
+      this.tvMesh.visible = false;
+      this.motes.visible = false;
+      this.hideReticle();
+    } else if (this.activeConfig) {
+      this.frontMesh.visible = true;
+      this.motes.visible = true;
+      this.tvMesh.visible = Boolean(this.activeConfig.tvMount);
+    }
   }
 
   setBroadcastCanvas(canvasEl) {
@@ -306,6 +322,19 @@ export class DepthWorldEngine {
     } catch (_e) {
       this.meta = null;
     }
+  }
+
+  registerCustomRoomMeta(roomConfig) {
+    if (!roomConfig || !roomConfig.id) return;
+    if (!this.meta) this.meta = {};
+    if (roomConfig.grid) {
+      this.meta[roomConfig.id] = {
+        gridW: roomConfig.gridW || 48,
+        gridH: roomConfig.gridH || 27,
+        grid: roomConfig.grid,
+      };
+    }
+    this.cache.delete(roomConfig.id);
   }
 
   async loadRoomAssets(config) {
