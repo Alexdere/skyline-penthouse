@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>01 · Skyline Gaussian Splat World (.spz / .ply / .splat)</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/vendor/three/build/three.module.js",
+          "three/addons/": "/vendor/three/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <canvas id="splat-canvas"></canvas>
+
+    <header class="hud-top">
+      <div class="brand">
+        <span class="tag">DIRECTION 01</span>
+        <h1>Gaussian Splat World</h1>
+        <span id="splat-stats" class="stats">Loading splat…</span>
+      </div>
+      <div class="actions">
+        <button type="button" id="toggle-grid-btn" class="pill-btn">Floor Grid</button>
+        <button type="button" id="toggle-maya-btn" class="pill-btn">Maya 3D</button>
+        <button type="button" id="toggle-pet-btn" class="pill-btn">Biscuit</button>
+        <button type="button" id="vr-btn" class="pill-btn">VR Scale</button>
+        <button type="button" id="import-open-btn" class="pill-btn primary">+ Import Splat / 3D / Image</button>
+      </div>
+    </header>
+
+    <div id="gizmo-bar" class="gizmo-bar" hidden>
+      <span id="gizmo-name">Prop</span>
+      <button type="button" data-mv="-0.3,0,0">←</button>
+      <button type="button" data-mv="0,0,-0.3">↑</button>
+      <button type="button" data-mv="0,0,0.3">↓</button>
+      <button type="button" data-mv="0.3,0,0">→</button>
+      <button type="button" data-rot="-0.39">↺</button>
+      <button type="button" data-rot="0.39">↻</button>
+      <button type="button" data-sc="0.88">−</button>
+      <button type="button" data-sc="1.14">+</button>
+      <button type="button" id="gizmo-del" class="danger">Delete</button>
+      <button type="button" id="gizmo-done">Done</button>
+    </div>
+
+    <aside class="density-card">
+      <label for="splat-scale-slider">Splat Size <span id="splat-scale-val">1.00×</span></label>
+      <input type="range" id="splat-scale-slider" min="0.55" max="2.1" step="0.05" value="1.00" />
+    </aside>
+
+    <nav id="room-rail" class="room-rail" aria-label="Splat rooms"></nav>
+
+    <div id="import-modal" class="modal" hidden>
+      <div class="modal-card">
+        <div class="modal-head">
+          <h2>Import Gaussian Splat, 3D Model, or Flow Image</h2>
+          <button type="button" id="import-close-btn" class="close-btn">×</button>
+        </div>
+        <p class="modal-sub">
+          Zero polygon boxes. Drop any <strong>.spz</strong> (World Labs / Niantic / SPZ1), <strong>.ply</strong> (3DGS), <strong>.splat</strong>,
+          <strong>.glb / .obj / .stl</strong> furniture, or a <strong>Google Flow .jpg/.png</strong> room image to compile it into a live floor-aligned 3D Gaussian Splat.
+        </p>
+        <label id="dropzone" class="dropzone" for="file-input">
+          <span id="drop-label">Drop file here or click to browse</span>
+          <input type="file" id="file-input" accept=".spz,.ply,.splat,.glb,.gltf,.obj,.stl,.jpg,.jpeg,.png,.webp" hidden />
+        </label>
+        <div class="modal-row">
+          <input type="text" id="import-label" placeholder="Optional name (e.g. Rain Terrace Splat)" />
+          <button type="button" id="import-go-btn" class="pill-btn primary">Load Into Scene</button>
+        </div>
+        <p id="import-status" class="status-msg"></p>
+      </div>
+    </div>
+
+    <script type="module" src="/js/main.js"></script>
+  </body>
+</html>

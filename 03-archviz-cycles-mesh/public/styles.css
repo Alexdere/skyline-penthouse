@@ -1,0 +1,57 @@
+:root {
+  --bg: #0b0c12; --glass: rgba(14, 15, 22, 0.72); --line: rgba(244, 235, 228, 0.16);
+  --cream: #f5eee8; --muted: rgba(244, 235, 228, 0.68); --coral: #ff7088; --amber: #ffbe7d;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+  background: var(--bg); color: var(--cream);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+#archviz-canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+#archviz-canvas:active { cursor: grabbing; }
+.hud-top {
+  position: fixed; top: 14px; left: 16px; right: 16px; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 8px 12px 8px 16px; border-radius: 999px;
+  background: var(--glass); border: 1px solid var(--line); backdrop-filter: blur(18px);
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.tag {
+  font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em; padding: 3px 8px;
+  border-radius: 999px; background: rgba(255,112,136,0.2); color: #ffc7d1;
+}
+.brand h1 { margin: 0; font-family: Georgia, serif; font-size: 1.15rem; font-weight: 600; }
+.stats { font-size: 0.72rem; color: var(--muted); }
+.actions { display: flex; gap: 6px; }
+.pill-btn {
+  appearance: none; border: 1px solid var(--line); background: rgba(255,255,255,0.05);
+  color: var(--cream); padding: 6px 12px; border-radius: 999px; font-size: 0.74rem; font-weight: 600; cursor: pointer;
+}
+.pill-btn.active { background: rgba(255,190,125,0.22); border-color: var(--amber); color: #ffe7cb; }
+.pill-btn.primary { background: var(--coral); border-color: var(--coral); color: #191014; }
+.cam-rail {
+  position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 20;
+  display: flex; align-items: center; gap: 4px; max-width: calc(100vw - 24px); overflow-x: auto;
+  padding: 6px 10px; border-radius: 999px; background: var(--glass); border: 1px solid var(--line);
+  backdrop-filter: blur(18px);
+}
+.cam-btn {
+  appearance: none; border: 1px solid transparent; background: transparent; color: var(--muted);
+  padding: 6px 12px; border-radius: 999px; font-size: 0.74rem; font-weight: 500; cursor: pointer; white-space: nowrap;
+}
+.cam-btn:hover { color: var(--cream); background: rgba(255,255,255,0.08); }
+.cam-btn.is-active { background: rgba(255,112,136,0.26); border-color: rgba(255,112,136,0.55); color: var(--cream); }
+.cam-btn.cut { color: var(--amber); }
+.gizmo-bar {
+  position: fixed; left: 50%; bottom: 72px; transform: translateX(-50%); z-index: 22;
+  display: flex; align-items: center; gap: 5px; padding: 6px 10px; border-radius: 14px;
+  background: rgba(14,15,24,0.9); border: 1px solid var(--amber);
+}
+.gizmo-bar[hidden] { display: none; }
+.gizmo-bar span { font-size: 0.72rem; font-weight: 600; color: var(--amber); margin-right: 4px; }
+.gizmo-bar button {
+  appearance: none; border: 1px solid var(--line); background: rgba(255,255,255,0.06);
+  color: var(--cream); border-radius: 8px; padding: 4px 8px; cursor: pointer; font-size: 0.72rem;
+}
+.gizmo-bar button.danger { border-color: var(--coral); color: var(--coral); }

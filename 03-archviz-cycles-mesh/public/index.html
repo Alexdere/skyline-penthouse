@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>03 · Skyline Cycles-Baked Archviz Mesh</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/vendor/three/build/three.module.js",
+          "three/addons/": "/vendor/three/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <canvas id="archviz-canvas"></canvas>
+
+    <header class="hud-top">
+      <div class="brand">
+        <span class="tag">DIRECTION 03</span>
+        <h1>Cycles Archviz Penthouse</h1>
+        <span id="status-lbl" class="stats">Loading raytraced GLB…</span>
+      </div>
+      <div class="actions">
+        <button type="button" id="toggle-cast-btn" class="pill-btn active">Cast</button>
+        <button type="button" id="vr-btn" class="pill-btn">VR Scale</button>
+        <button type="button" id="import-btn" class="pill-btn primary">+ Import 3D Object</button>
+        <input type="file" id="file-in" accept=".glb,.gltf,.obj,.stl" hidden />
+      </div>
+    </header>
+
+    <div id="gizmo-bar" class="gizmo-bar" hidden>
+      <span id="gizmo-name">Object</span>
+      <button type="button" data-mv="-0.3,0,0">←</button>
+      <button type="button" data-mv="0,0,-0.3">↑</button>
+      <button type="button" data-mv="0,0,0.3">↓</button>
+      <button type="button" data-mv="0.3,0,0">→</button>
+      <button type="button" data-rot="-0.39">↺</button>
+      <button type="button" data-rot="0.39">↻</button>
+      <button type="button" data-sc="0.88">−</button>
+      <button type="button" data-sc="1.14">+</button>
+      <button type="button" id="gizmo-del" class="danger">Delete</button>
+      <button type="button" id="gizmo-done">Done</button>
+    </div>
+
+    <nav class="cam-rail" aria-label="Blueprint rooms and cameras">
+      <button type="button" class="cam-btn is-active" data-cam="rain_lounge">Rain Lounge</button>
+      <button type="button" class="cam-btn" data-cam="reading_alcove">Reading Alcove</button>
+      <button type="button" class="cam-btn" data-cam="kitchen_bar">Kitchen &amp; Dining</button>
+      <button type="button" class="cam-btn" data-cam="sweeping_stairs">Sweeping Stairs</button>
+      <button type="button" class="cam-btn" data-cam="elevator_foyer">Elevator Foyer</button>
+      <button type="button" class="cam-btn" data-cam="night_studio">P2 Studio</button>
+      <button type="button" class="cam-btn" data-cam="master_suite">P2 Master Suite</button>
+      <button type="button" class="cam-btn" data-cam="spa_bath">P2 Spa Bath</button>
+      <button type="button" class="cam-btn cut" data-cam="cutaway">Overview Cutaway</button>
+    </nav>
+
+    <script type="module" src="/js/main.js"></script>
+  </body>
+</html>

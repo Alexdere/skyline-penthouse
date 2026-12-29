@@ -1,0 +1,150 @@
+{
+  "version": "1.0.0",
+  "units": "meters",
+  "upAxis": "Y",
+  "eyeHeight": 1.62,
+  "tracedFrom": [
+    "public/assets/rooms/dollhouse.jpg",
+    "public/assets/rooms/rain_lounge.jpg"
+  ],
+  "footprint": {
+    "xMin": -7.6,
+    "xMax": 8.4,
+    "zMin": -5.2,
+    "zMax": 5.4,
+    "width": 16.0,
+    "depth": 10.6
+  },
+  "levels": {
+    "b1": { "y": -4.0, "ceilingY": -0.6, "label": "Floor B1 · Agent Ops" },
+    "p1": { "y": 0.0, "ceilingY": 7.0, "label": "P1 · Main Sanctuary" },
+    "p2": { "y": 3.4, "ceilingY": 7.0, "label": "P2 · Mezzanine Suite" }
+  },
+  "curvedGlassBay": {
+    "westWallX": -7.5,
+    "northZ": -5.0,
+    "cornerArcStart": { "x": -7.5, "z": 2.0 },
+    "cornerArcEnd": { "x": -5.2, "z": 5.2 },
+    "benchWidth": 0.72,
+    "benchHeight": 0.42
+  },
+  "sweepingStairs": {
+    "type": "curved_s_ribbon",
+    "treadCount": 18,
+    "treadWidth": 1.45,
+    "start": { "x": 2.2, "y": 0.0, "z": 3.5 },
+    "mid": { "x": 3.3, "y": 1.7, "z": 1.5 },
+    "end": { "x": 1.5, "y": 3.4, "z": -0.6 }
+  },
+  "rooms": {
+    "rain_lounge": {
+      "label": "Rain Lounge",
+      "floor": "p1",
+      "x": -3.2,
+      "y": 0.0,
+      "z": 2.6,
+      "yaw": 0.65,
+      "heroCenter": { "x": -3.6, "z": 2.8 },
+      "description": "Double-height lounge beside the curved panoramic glass bay with U-curved dusty-rose velvet sectional and glass/marble coffee table."
+    },
+    "reading_alcove": {
+      "label": "Reading Alcove",
+      "floor": "p1",
+      "x": -4.4,
+      "y": 0.0,
+      "z": -2.4,
+      "yaw": 0.15,
+      "description": "Tucked beneath the P2 Night Studio slab with wavy coral neon arch, vinyl shelves, and three cream bouclé swivel chairs."
+    },
+    "kitchen_bar": {
+      "label": "Kitchen & Dining",
+      "floor": "p1",
+      "x": 0.4,
+      "y": 0.0,
+      "z": -2.6,
+      "yaw": -0.2,
+      "description": "Fluted rounded walnut kitchen island with travertine waterfall counter, linear pendant, and rounded walnut dining table with four rose chairs."
+    },
+    "sweeping_stairs": {
+      "label": "Sweeping Stairs",
+      "floor": "p1",
+      "x": 2.6,
+      "y": 0.85,
+      "z": 2.3,
+      "yaw": 0.45,
+      "description": "Sweeping curved S-ribbon travertine balustrade with 18 cantilevered walnut treads rising smoothly to the P2 gallery landing."
+    },
+    "elevator_foyer": {
+      "label": "Elevator Foyer",
+      "floor": "p1",
+      "x": 6.4,
+      "y": 0.0,
+      "z": 1.8,
+      "yaw": -1.4,
+      "description": "Arched bookshelf wall opening into the private brushed-bronze lift connecting P1, P2, and Floor B1."
+    },
+    "night_studio": {
+      "label": "Night Studio",
+      "floor": "p2",
+      "x": -3.8,
+      "y": 3.4,
+      "z": -2.6,
+      "yaw": 0.2,
+      "description": "Upper walnut dual-monitor desk, backlit shelving wall, and recessed skyline window daybed."
+    },
+    "master_suite": {
+      "label": "Master Suite",
+      "floor": "p2",
+      "x": 0.4,
+      "y": 3.4,
+      "z": -2.4,
+      "yaw": 0.05,
+      "description": "Dusty-rose velvet platform bed beneath a glowing semicircular coral plaster arch, overlooking the double-height Rain Lounge."
+    },
+    "mezzanine_bridge": {
+      "label": "Mezzanine Bridge",
+      "floor": "p2",
+      "x": 3.6,
+      "y": 3.4,
+      "z": 0.4,
+      "yaw": -1.2,
+      "description": "Curved glass-railed upper gallery bridge leading through a smooth plaster archway to the Spa Bath."
+    },
+    "spa_bath": {
+      "label": "Spa Bath",
+      "floor": "p2",
+      "x": 6.6,
+      "y": 3.4,
+      "z": -0.8,
+      "yaw": -1.3,
+      "description": "Black-slate soaking sanctuary with sunken dark stone tub, twin backlit rounded-rectangle vanity mirrors, and rainfall shower."
+    },
+    "agent_ops": {
+      "label": "Agent Ops Consoles",
+      "floor": "b1",
+      "x": -3.4,
+      "y": -4.0,
+      "z": 0.6,
+      "yaw": 0.3,
+      "description": "Private subterranean agent workstations directly beneath the penthouse."
+    },
+    "b1_holo_room": {
+      "label": "B1 World Sim & Holo Room",
+      "floor": "b1",
+      "x": 0.8,
+      "y": -4.0,
+      "z": 1.6,
+      "yaw": 0.0,
+      "description": "Circular marble holographic city table syncing live skyline events."
+    },
+    "b1_server_lounge": {
+      "label": "B1 Compute Lounge",
+      "floor": "b1",
+      "x": 5.4,
+      "y": -4.0,
+      "z": -1.2,
+      "yaw": 0.2,
+      "description": "Silent glass compute vitrines with espresso briefing nook."
+    }
+  }
+}

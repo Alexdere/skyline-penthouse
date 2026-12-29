@@ -1,0 +1,15 @@
+{
+  "name": "skyline-penthouse-gaussian-splat-world",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Direction 1: True 3D Gaussian Splatting (.spz / .ply / .splat) world viewer with invisible calibrated floor shadow-catcher, .glb prop importer, and WebXR VR.",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check public/js/splatEngine.js && node --check public/js/main.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "three": "^0.172.0"
+  }
+}

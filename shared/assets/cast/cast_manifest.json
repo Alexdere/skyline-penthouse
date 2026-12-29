@@ -1,0 +1,65 @@
+{
+  "maya": {
+    "id": "maya",
+    "image": "/assets/cast/maya.png",
+    "depth": "/assets/cast/maya_depth.png",
+    "avatar": "/assets/cast/maya_avatar.jpg",
+    "width": 339,
+    "height": 960,
+    "aspect": 0.3531
+  },
+  "chloe": {
+    "id": "chloe",
+    "image": "/assets/cast/chloe.png",
+    "depth": "/assets/cast/chloe_depth.png",
+    "avatar": "/assets/cast/chloe_avatar.jpg",
+    "width": 337,
+    "height": 960,
+    "aspect": 0.351
+  },
+  "elena": {
+    "id": "elena",
+    "image": "/assets/cast/elena.png",
+    "depth": "/assets/cast/elena_depth.png",
+    "avatar": "/assets/cast/elena_avatar.jpg",
+    "width": 717,
+    "height": 844,
+    "aspect": 0.8495
+  },
+  "vesper": {
+    "id": "vesper",
+    "image": "/assets/cast/vesper.png",
+    "depth": "/assets/cast/vesper_depth.png",
+    "avatar": "/assets/cast/vesper_avatar.jpg",
+    "width": 334,
+    "height": 960,
+    "aspect": 0.3479
+  },
+  "atlas": {
+    "id": "atlas",
+    "image": "/assets/cast/atlas.png",
+    "depth": "/assets/cast/atlas_depth.png",
+    "avatar": "/assets/cast/atlas_avatar.jpg",
+    "width": 287,
+    "height": 960,
+    "aspect": 0.299
+  },
+  "kuro": {
+    "id": "kuro",
+    "image": "/assets/cast/kuro.png",
+    "depth": "/assets/cast/kuro_depth.png",
+    "avatar": "/assets/cast/kuro_avatar.jpg",
+    "width": 390,
+    "height": 640,
+    "aspect": 0.6094
+  },
+  "biscuit": {
+    "id": "biscuit",
+    "image": "/assets/cast/biscuit.png",
+    "depth": "/assets/cast/biscuit_depth.png",
+    "avatar": "/assets/cast/biscuit_avatar.jpg",
+    "width": 427,
+    "height": 680,
+    "aspect": 0.6279
+  }
+}

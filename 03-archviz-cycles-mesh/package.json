@@ -1,0 +1,15 @@
+{
+  "name": "skyline-penthouse-cycles-archviz",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Direction 3: Blueprint-traced sculpted archviz penthouse mesh with real Blender 4.0 Cycles raytraced lightmaps, sweeping S-curve stairs, and .glb prop importer.",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check public/js/archvizEngine.js && node --check public/js/main.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "three": "^0.172.0"
+  }
+}

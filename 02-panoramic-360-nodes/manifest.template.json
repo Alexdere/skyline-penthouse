@@ -1,0 +1,17 @@
+{
+  "schema": "skyline-360-nodes-v1",
+  "blueprint": "../docs/BLUEPRINT_FLOORPLAN.json",
+  "eyeHeight": 1.62,
+  "nodes": [
+    { "id": "rain_lounge",      "label": "Rain Lounge",      "floor": "p1", "pos": [-3.2, 0.0,  2.6], "yaw":  0.65, "pano": null, "depth": null, "links": ["reading_alcove", "kitchen_bar", "sweeping_stairs", "elevator_foyer"] },
+    { "id": "reading_alcove",   "label": "Reading Alcove",   "floor": "p1", "pos": [-4.4, 0.0, -2.4], "yaw":  0.15, "pano": null, "depth": null, "links": ["rain_lounge", "kitchen_bar"] },
+    { "id": "kitchen_bar",      "label": "Kitchen & Dining", "floor": "p1", "pos": [ 0.4, 0.0, -2.6], "yaw": -0.20, "pano": null, "depth": null, "links": ["rain_lounge", "reading_alcove", "sweeping_stairs"] },
+    { "id": "sweeping_stairs",  "label": "Sweeping Stairs",  "floor": "p1", "pos": [ 2.6, 0.85, 2.3], "yaw":  0.45, "pano": null, "depth": null, "links": ["rain_lounge", "kitchen_bar", "master_suite", "mezzanine_bridge"] },
+    { "id": "elevator_foyer",   "label": "Elevator Foyer",   "floor": "p1", "pos": [ 6.4, 0.0,  1.8], "yaw": -1.40, "pano": null, "depth": null, "links": ["rain_lounge", "b1_holo_room"] },
+    { "id": "night_studio",     "label": "Night Studio",     "floor": "p2", "pos": [-3.8, 3.4, -2.6], "yaw":  0.20, "pano": null, "depth": null, "links": ["master_suite"] },
+    { "id": "master_suite",     "label": "Master Suite",     "floor": "p2", "pos": [ 0.4, 3.4, -2.4], "yaw":  0.05, "pano": null, "depth": null, "links": ["night_studio", "mezzanine_bridge", "sweeping_stairs"] },
+    { "id": "mezzanine_bridge", "label": "Mezzanine Bridge", "floor": "p2", "pos": [ 3.6, 3.4,  0.4], "yaw": -1.20, "pano": null, "depth": null, "links": ["master_suite", "spa_bath", "sweeping_stairs"] },
+    { "id": "spa_bath",         "label": "Spa Bath",         "floor": "p2", "pos": [ 6.6, 3.4, -0.8], "yaw": -1.30, "pano": null, "depth": null, "links": ["mezzanine_bridge"] },
+    { "id": "b1_holo_room",     "label": "B1 World Sim",     "floor": "b1", "pos": [ 0.8, -4.0, 1.6], "yaw":  0.00, "pano": null, "depth": null, "links": ["elevator_foyer", "agent_ops", "b1_server_lounge"] }
+  ]
+}

@@ -1,0 +1,101 @@
+[
+  {
+    "id": "rain_lounge",
+    "label": "Rain Lounge",
+    "floor": "p1",
+    "spzUrl": "/assets/splats/rain_lounge.spz",
+    "plyUrl": "/assets/splats/rain_lounge.ply",
+    "count": 31757,
+    "eyeY": 2.683,
+    "spzKB": 618.8,
+    "plyKB": 1737.1
+  },
+  {
+    "id": "sofa_pit",
+    "label": "Window Sofa Pit",
+    "floor": "p1",
+    "spzUrl": "/assets/splats/sofa_pit.spz",
+    "plyUrl": "/assets/splats/sofa_pit.ply",
+    "count": 31736,
+    "eyeY": 2.366,
+    "spzKB": 598.8,
+    "plyKB": 1735.9
+  },
+  {
+    "id": "glass_balcony",
+    "label": "Sky-Terrace Balcony",
+    "floor": "p1",
+    "spzUrl": "/assets/splats/glass_balcony.spz",
+    "plyUrl": "/assets/splats/glass_balcony.ply",
+    "count": 31881,
+    "eyeY": 2.596,
+    "spzKB": 566.3,
+    "plyKB": 1743.8
+  },
+  {
+    "id": "media_wall",
+    "label": "Cinema & Broadcast Wall",
+    "floor": "p1",
+    "spzUrl": "/assets/splats/media_wall.spz",
+    "plyUrl": "/assets/splats/media_wall.ply",
+    "count": 31430,
+    "eyeY": 2.425,
+    "spzKB": 539.2,
+    "plyKB": 1719.2
+  },
+  {
+    "id": "reading_alcove",
+    "label": "Reading Alcove",
+    "floor": "p1",
+    "spzUrl": "/assets/splats/reading_alcove.spz",
+    "plyUrl": "/assets/splats/reading_alcove.ply",
+    "count": 31782,
+    "eyeY": 1.964,
+    "spzKB": 625.6,
+    "plyKB": 1738.4
+  },
+  {
+    "id": "kitchen_bar",
+    "label": "Kitchen & Bar",
+    "floor": "p1",
+    "spzUrl": "/assets/splats/kitchen_bar.spz",
+    "plyUrl": "/assets/splats/kitchen_bar.ply",
+    "count": 31697,
+    "eyeY": 2.421,
+    "spzKB": 629.7,
+    "plyKB": 1733.8
+  },
+  {
+    "id": "night_studio",
+    "label": "Night Studio",
+    "floor": "p2",
+    "spzUrl": "/assets/splats/night_studio.spz",
+    "plyUrl": "/assets/splats/night_studio.ply",
+    "count": 31688,
+    "eyeY": 2.323,
+    "spzKB": 610.7,
+    "plyKB": 1733.3
+  },
+  {
+    "id": "master_suite",
+    "label": "Master Suite",
+    "floor": "p2",
+    "spzUrl": "/assets/splats/master_suite.spz",
+    "plyUrl": "/assets/splats/master_suite.ply",
+    "count": 32127,
+    "eyeY": 1.694,
+    "spzKB": 591.5,
+    "plyKB": 1757.3
+  },
+  {
+    "id": "b1_holo_room",
+    "label": "B1 World Sim & Holo",
+    "floor": "b1",
+    "spzUrl": "/assets/splats/b1_holo_room.spz",
+    "plyUrl": "/assets/splats/b1_holo_room.ply",
+    "count": 31923,
+    "eyeY": 1.728,
+    "spzKB": 591.9,
+    "plyKB": 1746.1
+  }
+]
